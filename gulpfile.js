@@ -75,7 +75,7 @@ gulp.task('cache-bust', async function () {
         const hashes = {};
 
         for (const [, , asset] of html.matchAll(assetLink)) {
-            hashes[asset] = createHash('md5').update(await readFile(asset)).digest('hex');
+            hashes[asset] = createHash('md5').update(await readFile(`./${asset}`)).digest('hex');
         }
 
         const updated = html.replace(assetLink, (match, attribute, asset) => (
@@ -98,7 +98,6 @@ gulp.task('sw', async function () {
             'img/dist/**/*',
             'js/main.min.js',
         ],
-        globIgnores: ['node_modules/**', 'service-worker.html'],
         swDest: 'service-worker.js',
         // Match precached files despite the ?v= cache-busting parameter.
         ignoreURLParametersMatching: [/^v$/, /^utm_/, /^fbclid$/],
