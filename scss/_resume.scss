@@ -1,3 +1,5 @@
+@use 'variables';
+
 summary::-webkit-details-marker {
     display: none;
 }
@@ -111,7 +113,7 @@ summary::-webkit-details-marker {
         right: calc(100% + 1rem);
         display: inline-block;
         width: 3.5rem;
-        border-top: 5px solid $secondary;
+        border-top: 5px solid variables.$secondary;
         margin-top: -.25rem;
         content: '';
 
