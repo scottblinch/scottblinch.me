@@ -43,7 +43,7 @@ summary::-webkit-details-marker {
     @media screen and (min-width: 992px) {
         margin: 2em auto;
         background: #fff;
-        box-shadow: 0 4px 5px rgba(0,0,0,.2);
+        box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
         width: 21.59cm;
         max-width: 100%;
         min-height: 29.94cm;
@@ -62,8 +62,8 @@ summary::-webkit-details-marker {
 .resume-name {
     margin-top: 0;
     border-bottom: 2px solid #ddd;
-    padding-bottom: .5em;
-    margin-bottom: .5em;
+    padding-bottom: 0.5em;
+    margin-bottom: 0.5em;
 }
 
 .resume-contact {
@@ -87,12 +87,12 @@ summary::-webkit-details-marker {
 
     time {
         position: relative;
-        top: .25em;
+        top: 0.25em;
         float: left;
         display: inline-block;
         width: 3.5rem;
         margin-left: -4rem;
-        font-size: .7em;
+        font-size: 0.7em;
         text-align: right;
 
         @media (min-width: 768px), print {
@@ -112,7 +112,7 @@ summary::-webkit-details-marker {
         display: inline-block;
         width: 3.5rem;
         border-top: 5px solid var(--secondary);
-        margin-top: -.25rem;
+        margin-top: -0.25rem;
         content: '';
 
         @media (min-width: 768px), print {
