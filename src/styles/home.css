@@ -1,14 +1,21 @@
+/* Cross-fades between pages, in browsers that support it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 html {
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
     'Helvetica Neue', sans-serif;
-  font-size: calc(18px + (24 - 18) * (100vw - 320px) / (1200 - 320));
-  color: #212121;
+  /* 18px on small screens to 24px on large ones, scaled by the reader's default text size. */
+  font-size: clamp(1.125rem, 1.125rem + (24 - 18) * (100vw - 20rem) / (1200 - 320), 1.5rem);
+  color: var(--text);
   box-sizing: border-box;
-
-  @media (min-width: 1200px) {
-    font-size: 24px;
-  }
+  /* Stops iPhones enlarging text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 *,
@@ -18,9 +25,11 @@ html {
 }
 
 body {
+  margin: 0;
   padding: 2em 0 1em;
   text-align: center;
-  background-color: #fafafa;
+  background-color: var(--background);
+  overflow-wrap: break-word;
 }
 
 a {
@@ -29,7 +38,6 @@ a {
   &:hover,
   &:focus {
     color: var(--secondary);
-    text-decoration: none;
   }
 
   &:not([href^='https://scottblinch.me'])::after {
@@ -37,6 +45,23 @@ a {
       content: ' (' attr(href) ')';
     }
   }
+}
+
+/* Sits on the text baseline the way a font glyph would. */
+.icon {
+  height: 1em;
+  vertical-align: -0.143em;
+  fill: currentColor;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 img {
@@ -53,6 +78,7 @@ h6 {
   margin-top: 3em;
   line-height: 1;
   text-align: center;
+  text-wrap: balance;
 }
 
 h1 {
@@ -80,6 +106,11 @@ h6 {
   font-size: 0.833em;
 }
 
+p,
+li {
+  text-wrap: pretty;
+}
+
 p {
   margin-bottom: 2em;
   line-height: 1.5;
@@ -90,10 +121,6 @@ p {
   max-width: 39em;
   margin: 0 auto;
   padding: 0 1em;
-}
-
-.profile-picture-link {
-  display: inline-block;
 }
 
 .profile-picture {
@@ -126,10 +153,6 @@ p {
     line-height: 0;
     text-decoration: none;
   }
-
-  i {
-    display: inline-block;
-  }
 }
 
 .footer {
@@ -141,17 +164,12 @@ p {
 }
 
 .probably-insufferable-star-wars-reference {
-  font-size: 14px;
-  color: #424242;
+  font-size: 0.75rem;
+  color: var(--text-muted);
   text-decoration: none;
 
   &:hover,
   &:focus {
-    color: #212121;
-  }
-
-  i {
-    display: inline-block;
-    margin-right: 0.25em;
+    color: var(--text);
   }
 }
