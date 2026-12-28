@@ -1,28 +1,33 @@
 {
   "name": "scottblinch.me",
   "version": "1.0.0",
+  "private": true,
   "description": "My personal website.",
-  "scripts": {
-    "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+  "homepage": "https://github.com/scottblinch/scottblinch.me#readme",
+  "bugs": {
+    "url": "https://github.com/scottblinch/scottblinch.me/issues"
   },
+  "license": "ISC",
+  "author": "Scott Blinch",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scottblinch/scottblinch.me.git"
   },
-  "author": "Scott Blinch",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/scottblinch/scottblinch.me/issues"
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
-  "homepage": "https://github.com/scottblinch/scottblinch.me#readme",
-  "private": true,
   "dependencies": {
     "font-awesome": "^4.7.0"
   },
-  "type": "module",
   "devDependencies": {
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0"
   }
