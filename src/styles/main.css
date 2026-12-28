@@ -1,0 +1,5 @@
+@import './normalize.min.css';
+@import 'font-awesome/css/font-awesome.min.css';
+@import './variables.css';
+@import './home.css';
+@import './resume.css';
