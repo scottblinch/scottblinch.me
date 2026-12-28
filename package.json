@@ -37,10 +37,5 @@
   "browserslist": [
     "defaults"
   ],
-  "type": "module",
-  "overrides": {
-    "workbox-build": {
-      "glob": "^15.0.17"
-    }
-  }
+  "type": "module"
 }

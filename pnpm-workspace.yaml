@@ -1,0 +1,11 @@
+# Only install package versions published at least 3 days ago (in minutes).
+minimumReleaseAge: 4320
+
+overrides:
+  # Workbox 7.4.1 needs glob 11, which has known vulnerabilities. Remove this
+  # once Workbox itself uses a patched version.
+  workbox-build>glob: ^15.0.0
+
+allowBuilds:
+  # Only compiles from source on request. The prebuilt binary is used instead.
+  '@parcel/watcher': false
