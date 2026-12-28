@@ -23,8 +23,18 @@ updates:
         patterns:
           - '*'
     ignore:
-      # The Font Awesome 4 files are copied into css/ and fonts/ by hand, so
-      # a new major would need a manual migration.
+      # Later majors rename the icon classes, so they need a manual migration.
       - dependency-name: font-awesome
         update-types:
           - version-update:semver-major
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - '*'
