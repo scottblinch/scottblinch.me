@@ -90,18 +90,16 @@
   }
 
   .resume-dates {
-    position: relative;
+    position: absolute;
     top: 0.25em;
-    float: left;
-    display: inline-block;
+    left: -4rem;
     width: 3.5rem;
-    margin-left: -4rem;
     font-size: 0.7em;
     text-align: right;
 
     @media (min-width: 48em), print {
+      left: -8rem;
       width: 7rem;
-      margin-left: -8rem;
     }
   }
 }
@@ -126,6 +124,7 @@
 }
 
 .resume .resume-entry-heading {
+  position: relative;
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
@@ -158,10 +157,8 @@
 
   .resume-section .resume-dates {
     position: static;
-    float: none;
     display: block;
     width: auto;
-    margin-left: 0;
     text-align: left;
   }
 
