@@ -5,14 +5,15 @@
     "suspicious": "error"
   },
   "rules": {
-    "no-undef": "error"
+    "no-undef": "error",
+    "no-underscore-dangle": ["error", { "allow": ["__WB_MANIFEST"] }]
   },
   "env": {
     "browser": true
   },
   "overrides": [
     {
-      "files": ["public/sw-cleanup.js"],
+      "files": ["src/service-worker.ts"],
       "env": {
         "serviceworker": true
       }

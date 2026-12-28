@@ -22,11 +22,6 @@ updates:
         applies-to: security-updates
         patterns:
           - '*'
-    ignore:
-      # Later majors rename the icon classes, so they need a manual migration.
-      - dependency-name: font-awesome
-        update-types:
-          - version-update:semver-major
 
   - package-ecosystem: github-actions
     directory: /

@@ -1,4 +1,24 @@
 :root {
+  color-scheme: light dark;
+
+  --text: #212121;
+  --text-muted: #424242;
+  --background: #fafafa;
   --primary: #0d47a1;
   --secondary: #b71c1c;
+  --desk: #eee;
+  --paper: #fff;
+  --rule: #ddd;
+
+  /* Screens only, so the resume always prints dark on white. */
+  @media screen and (prefers-color-scheme: dark) {
+    --text: #e0e0e0;
+    --text-muted: #bdbdbd;
+    --background: #121212;
+    --primary: #90caf9;
+    --secondary: #ef9a9a;
+    --desk: #121212;
+    --paper: #1e1e1e;
+    --rule: #424242;
+  }
 }

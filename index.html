@@ -2,7 +2,6 @@
 <html lang="en-CA">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <title>Scott Blinch - Front end web developer - Toronto, Ontario, Canada</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -23,7 +22,7 @@
       content="Scott Blinch is a senior frontend developer based in Toronto Ontario Canada working with HTML, CSS, JavaScript with an emphasis on accessibility and UX."
     />
     <meta property="og:image" content="https://scottblinch.me/img/dist/scott-blinch.jpg" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content="en_CA" />
 
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content="@scottblinch" />
@@ -38,6 +37,7 @@
     <meta name="twitter:image" content="https://scottblinch.me/img/dist/scott-blinch.jpg" />
     <meta name="twitter:image:alt" content="Photo of Scott Blinch" />
 
+    <link rel="canonical" href="https://scottblinch.me/" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -45,23 +45,29 @@
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0d47a1" />
     <meta name="apple-mobile-web-app-title" content="Scott Blinch" />
     <meta name="application-name" content="Scott Blinch" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
 
     <link rel="stylesheet" href="/src/styles/main.css" />
+    <script type="speculationrules">
+      {
+        "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }]
+      }
+    </script>
   </head>
   <body>
     <div class="container">
       <header id="header">
         <h1>Scott Blinch</h1>
-        <a class="profile-picture-link" href="https://scottblinch.me/" title="Website link">
-          <img
-            class="profile-picture"
-            src="/img/dist/scott-blinch.jpg"
-            width="400"
-            height="400"
-            alt=""
-          />
-        </a>
+        <img
+          class="profile-picture"
+          src="/img/dist/scott-blinch.jpg"
+          width="400"
+          height="400"
+          alt="Scott Blinch"
+          fetchpriority="high"
+        />
       </header>
       <main id="main">
         <section id="about-me" class="description">
@@ -83,8 +89,9 @@
             spent about 9 years as a frontend developer at
             <a href="https://raceroster.com/">Race Roster</a>, a registration platform for endurance
             events worldwide based in London, Ontario, Canada, and just under 3 years as the lead
-            front end web developer at <a href="http://www.tbkcreative.com/">tbk Creative</a>. Learn
-            more about all the super neat-o things I did in my <a href="resume.html">resume</a>.
+            front end web developer at <a href="https://www.tbkcreative.com/">tbk Creative</a>.
+            Learn more about all the super neat-o things I did in my
+            <a href="resume.html">resume</a>.
           </p>
           <p>
             Before the pandemic, I spent a couple years co-organizing the
@@ -92,7 +99,7 @@
               >London Front-end Development Meetup</a
             >
             where I also delivered a
-            <a href="http://slides.com/scottblinch">whole pile of presentations</a>, especially
+            <a href="https://slides.com/scottblinch">whole pile of presentations</a>, especially
             about web accessibility. I also spent time teaching and volunteering with
             <a href="https://www.canadalearningcode.ca/">Canada Learning Code</a>. Both of these are
             things I plan to pick back up on when things are a little more safe.
@@ -100,28 +107,38 @@
         </section>
         <section id="contact-me">
           <h2>Contact me</h2>
-          <ul class="contact-list">
+          <ul class="contact-list" role="list">
             <li>
-              <a href="mailto:scott@scottblinch.me" title="Email me">
-                <span class="fa fa-envelope" aria-hidden="true"></span>
+              <a href="mailto:scott@scottblinch.me">
+                <svg class="icon" viewBox="0 0 1792 1792" aria-hidden="true">
+                  <path
+                    transform="matrix(1 0 0 -1 0 1536)"
+                    d="M1792 826v-794q0 -66 -47 -113t-113 -47h-1472q-66 0 -113 47t-47 113v794q44 -49 101 -87q362 -246 497 -345q57 -42 92.5 -65.5t94.5 -48t110 -24.5h1h1q51 0 110 24.5t94.5 48t92.5 65.5q170 123 498 345q57 39 100 87zM1792 1120q0 -79 -49 -151t-122 -123 q-376 -261 -468 -325q-10 -7 -42.5 -30.5t-54 -38t-52 -32.5t-57.5 -27t-50 -9h-1h-1q-23 0 -50 9t-57.5 27t-52 32.5t-54 38t-42.5 30.5q-91 64 -262 182.5t-205 142.5q-62 42 -117 115.5t-55 136.5q0 78 41.5 130t118.5 52h1472q65 0 112.5 -47t47.5 -113z"
+                  />
+                </svg>
+                <span class="visually-hidden">Email me</span>
               </a>
             </li>
             <li>
-              <a href="https://ca.linkedin.com/in/scottblinch" title="Connect with me on LinkedIn">
-                <span class="fa fa-linkedin" aria-hidden="true"></span>
+              <a href="https://ca.linkedin.com/in/scottblinch">
+                <svg class="icon" viewBox="0 0 1536 1792" aria-hidden="true">
+                  <path
+                    transform="matrix(1 0 0 -1 0 1536)"
+                    d="M349 911v-991h-330v991h330zM370 1217q1 -73 -50.5 -122t-135.5 -49h-2q-82 0 -132 49t-50 122q0 74 51.5 122.5t134.5 48.5t133 -48.5t51 -122.5zM1536 488v-568h-329v530q0 105 -40.5 164.5t-126.5 59.5q-63 0 -105.5 -34.5t-63.5 -85.5q-11 -30 -11 -81v-553h-329 q2 399 2 647t-1 296l-1 48h329v-144h-2q20 32 41 56t56.5 52t87 43.5t114.5 15.5q171 0 275 -113.5t104 -332.5z"
+                  />
+                </svg>
+                <span class="visually-hidden">Connect with me on LinkedIn</span>
               </a>
             </li>
             <li>
-              <a href="https://github.com/scottblinch" title="View my GitHub profile">
-                <span class="fa fa-github" aria-hidden="true"></span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="http://stackoverflow.com/story/scottblinch"
-                title="View my Stack Overflow profile"
-              >
-                <span class="fa fa-stack-overflow" aria-hidden="true"></span>
+              <a href="https://github.com/scottblinch">
+                <svg class="icon" viewBox="0 0 1536 1792" aria-hidden="true">
+                  <path
+                    transform="matrix(1 0 0 -1 0 1536)"
+                    d="M768 1408q209 0 385.5 -103t279.5 -279.5t103 -385.5q0 -251 -146.5 -451.5t-378.5 -277.5q-27 -5 -40 7t-13 30q0 3 0.5 76.5t0.5 134.5q0 97 -52 142q57 6 102.5 18t94 39t81 66.5t53 105t20.5 150.5q0 119 -79 206q37 91 -8 204q-28 9 -81 -11t-92 -44l-38 -24 q-93 26 -192 26t-192 -26q-16 11 -42.5 27t-83.5 38.5t-85 13.5q-45 -113 -8 -204q-79 -87 -79 -206q0 -85 20.5 -150t52.5 -105t80.5 -67t94 -39t102.5 -18q-39 -36 -49 -103q-21 -10 -45 -15t-57 -5t-65.5 21.5t-55.5 62.5q-19 32 -48.5 52t-49.5 24l-20 3q-21 0 -29 -4.5 t-5 -11.5t9 -14t13 -12l7 -5q22 -10 43.5 -38t31.5 -51l10 -23q13 -38 44 -61.5t67 -30t69.5 -7t55.5 3.5l23 4q0 -38 0.5 -88.5t0.5 -54.5q0 -18 -13 -30t-40 -7q-232 77 -378.5 277.5t-146.5 451.5q0 209 103 385.5t279.5 279.5t385.5 103zM291 305q3 7 -7 12 q-10 3 -13 -2q-3 -7 7 -12q9 -6 13 2zM322 271q7 5 -2 16q-10 9 -16 3q-7 -5 2 -16q10 -10 16 -3zM352 226q9 7 0 19q-8 13 -17 6q-9 -5 0 -18t17 -7zM394 184q8 8 -4 19q-12 12 -20 3q-9 -8 4 -19q12 -12 20 -3zM451 159q3 11 -13 16q-15 4 -19 -7t13 -15q15 -6 19 6z M514 154q0 13 -17 11q-16 0 -16 -11q0 -13 17 -11q16 0 16 11zM572 164q-2 11 -18 9q-16 -3 -14 -15t18 -8t14 14z"
+                  />
+                </svg>
+                <span class="visually-hidden">View my GitHub profile</span>
               </a>
             </li>
           </ul>
@@ -132,7 +149,12 @@
           class="probably-insufferable-star-wars-reference"
           href="https://www.youtube.com/watch?v=NnP5iDKwuwk"
         >
-          <span class="fa fa-rebel" aria-hidden="true"></span>
+          <svg class="icon" viewBox="0 0 1792 1792" aria-hidden="true">
+            <path
+              transform="matrix(1 0 0 -1 0 1536)"
+              d="M19 662q8 217 116 406t305 318h5q0 -1 -1 -3q-8 -8 -28 -33.5t-52 -76.5t-60 -110.5t-44.5 -135.5t-14 -150.5t39 -157.5t108.5 -154q50 -50 102 -69.5t90.5 -11.5t69.5 23.5t47 32.5l16 16q39 51 53 116.5t6.5 122.5t-21 107t-26.5 80l-14 29q-10 25 -30.5 49.5t-43 41 t-43.5 29.5t-35 19l-13 6l104 115q39 -17 78 -52t59 -61l19 -27q1 48 -18.5 103.5t-40.5 87.5l-20 31l161 183l160 -181q-33 -46 -52.5 -102.5t-22.5 -90.5l-4 -33q22 37 61.5 72.5t67.5 52.5l28 17l103 -115q-44 -14 -85 -50t-60 -65l-19 -29q-31 -56 -48 -133.5t-7 -170 t57 -156.5q33 -45 77.5 -60.5t85 -5.5t76 26.5t57.5 33.5l21 16q60 53 96.5 115t48.5 121.5t10 121.5t-18 118t-37 107.5t-45.5 93t-45 72t-34.5 47.5l-13 17q-14 13 -7 13l10 -3q40 -29 62.5 -46t62 -50t64 -58t58.5 -65t55.5 -77t45.5 -88t38 -103t23.5 -117t10.5 -136 q3 -259 -108 -465t-312 -321t-456 -115q-185 0 -351 74t-283.5 198t-184 293t-60.5 353z"
+            />
+          </svg>
           Stay on target.
         </a>
       </footer>

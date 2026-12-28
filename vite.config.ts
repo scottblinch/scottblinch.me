@@ -11,21 +11,15 @@ export default defineConfig({
   },
   plugins: [
     VitePWA({
-      filename: 'service-worker.js',
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'service-worker.ts',
       // Registered in src/main.ts.
       injectRegister: false,
       // Uses public/manifest.json.
       manifest: false,
-      workbox: {
-        globPatterns: ['*.html', 'assets/*.{css,js,woff2}', 'img/dist/**/*'],
-        // Font Awesome requests its fonts with a ?v= parameter.
-        ignoreURLParametersMatching: [/^v$/, /^utm_/, /^fbclid$/],
-        importScripts: ['sw-cleanup.js'],
-        // The plugin's default would serve index.html for every unknown URL.
-        navigateFallback: null,
-        clientsClaim: true,
-        skipWaiting: true,
-        inlineWorkboxRuntime: true,
+      injectManifest: {
+        globPatterns: ['*.html', 'assets/*.{css,js}', 'img/dist/**/*'],
       },
     }),
   ],

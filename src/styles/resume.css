@@ -1,12 +1,8 @@
-summary::-webkit-details-marker {
-  display: none;
-}
-
 .resume {
-  font-size: 14px;
+  font-size: 0.875rem;
 
-  @media (min-width: 992px) {
-    font-size: 16px;
+  @media (min-width: 62em) {
+    font-size: 1rem;
   }
 
   h2,
@@ -31,8 +27,8 @@ summary::-webkit-details-marker {
 .resume-body {
   text-align: left;
 
-  @media screen and (min-width: 992px) {
-    background-color: #eee;
+  @media screen and (min-width: 62em) {
+    background-color: var(--desk);
   }
 }
 
@@ -40,9 +36,9 @@ summary::-webkit-details-marker {
   position: relative;
   padding: 2em;
 
-  @media screen and (min-width: 992px) {
+  @media screen and (min-width: 62em) {
     margin: 2em auto;
-    background: #fff;
+    background: var(--paper);
     box-shadow: 0 4px 5px rgba(0, 0, 0, 0.2);
     width: 21.59cm;
     max-width: 100%;
@@ -61,7 +57,7 @@ summary::-webkit-details-marker {
 
 .resume-name {
   margin-top: 0;
-  border-bottom: 2px solid #ddd;
+  border-bottom: 2px solid var(--rule);
   padding-bottom: 0.5em;
   margin-bottom: 0.5em;
 }
@@ -69,15 +65,23 @@ summary::-webkit-details-marker {
 .resume-contact {
   list-style: none;
 
-  a::after {
-    display: none;
+  a {
+    display: inline-block;
+
+    @media screen {
+      padding-block: 0.3em;
+    }
+
+    &::after {
+      display: none;
+    }
   }
 }
 
 .resume-section {
   padding-left: 4em;
 
-  @media (min-width: 768px), print {
+  @media (min-width: 48em), print {
     padding-left: 8em;
   }
 
@@ -85,7 +89,7 @@ summary::-webkit-details-marker {
     margin-bottom: 0;
   }
 
-  time {
+  .resume-dates {
     position: relative;
     top: 0.25em;
     float: left;
@@ -95,7 +99,7 @@ summary::-webkit-details-marker {
     font-size: 0.7em;
     text-align: right;
 
-    @media (min-width: 768px), print {
+    @media (min-width: 48em), print {
       width: 7rem;
       margin-left: -8rem;
     }
@@ -115,19 +119,21 @@ summary::-webkit-details-marker {
     margin-top: -0.25rem;
     content: '';
 
-    @media (min-width: 768px), print {
+    @media (min-width: 48em), print {
       width: 7rem;
     }
   }
 }
 
-summary {
-  a,
+.resume .resume-entry-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+
   .print-bold {
     @media print {
-      color: inherit;
       font-weight: 600;
-      text-decoration: none;
     }
   }
 }
@@ -136,5 +142,32 @@ summary {
   ul {
     padding-left: 1.5em;
     margin-bottom: 1.5em;
+  }
+}
+
+/* Large text on a small screen: stack the dates, as there's no room beside them. */
+@media screen and (max-width: 19em) {
+  .resume-page {
+    padding: 1em;
+  }
+
+  .resume-contact,
+  .resume-section {
+    padding-left: 0;
+  }
+
+  .resume-section .resume-dates {
+    position: static;
+    float: none;
+    display: block;
+    width: auto;
+    margin-left: 0;
+    text-align: left;
+  }
+
+  .resume-section-heading::before {
+    position: static;
+    display: block;
+    margin: 0 0 0.5rem;
   }
 }
